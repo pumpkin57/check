@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.config import settings
 from app.database import init_db
+from app.api import systems
 
 # 创建应用
 app = FastAPI(
@@ -43,8 +44,8 @@ async def health_check():
     """健康检查"""
     return {"status": "healthy"}
 
-# 注册路由（后续添加）
-# app.include_router(systems.router, prefix="/api/systems", tags=["系统管理"])
+# 注册路由
+app.include_router(systems.router, prefix="/api/systems", tags=["系统管理"])
 # app.include_router(resources.router, prefix="/api/resources", tags=["资源管理"])
 # app.include_router(inspections.router, prefix="/api/inspections", tags=["巡检管理"])
 # app.include_router(reports.router, prefix="/api/reports", tags=["报告管理"])
