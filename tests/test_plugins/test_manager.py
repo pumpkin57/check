@@ -59,8 +59,10 @@ def test_plugin_manager_reload():
 
     manager.reload()
 
-    assert manager._plugins == {}
-    assert manager._type_mapping == {}
+    # reload 后应该发现实际的插件（host_system）
+    assert "test" not in manager._plugins  # 之前手动添加的应该被清除
+    assert "host_system" in manager._plugins  # 应该发现真正的插件
+    assert "host" in manager._type_mapping
 
 
 def test_plugin_manager_global_instance():

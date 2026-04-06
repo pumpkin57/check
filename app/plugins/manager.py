@@ -27,12 +27,16 @@ class PluginManager:
 
     def _scan_directory(self, directory: Path) -> None:
         """扫描目录查找插件"""
+        # 获取项目根目录（包含 app 目录的父目录）
+        project_root = Path(__file__).parent.parent.parent
+
+        # 将相对路径转换为绝对路径
+        if not directory.is_absolute():
+            directory = project_root / directory
+
         if not directory.exists():
             logger.warning(f"插件目录不存在: {directory}")
             return
-
-        # 获取项目根目录（包含 app 目录的父目录）
-        project_root = Path(__file__).parent.parent.parent
 
         for py_file in directory.rglob("*.py"):
             if py_file.name.startswith("_"):

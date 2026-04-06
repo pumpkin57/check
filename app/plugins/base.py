@@ -21,7 +21,7 @@ class MetricStatus(str, Enum):
 class Metric(BaseModel):
     """标准化指标数据类"""
     name: str
-    value: float | int | str
+    value: float | int | str | list | None = None
     unit: str = ""
     status: MetricStatus = MetricStatus.NORMAL
     threshold: Optional[dict[str, Any]] = None
