@@ -1,6 +1,6 @@
 from datetime import datetime
 from pydantic import BaseModel, Field
-from typing import Optional, Any
+from typing import Optional, Any, List
 
 
 class InspectionTaskBase(BaseModel):
@@ -29,7 +29,7 @@ class InspectionResultResponse(BaseModel):
     task_id: int
     resource_id: int
     status: str
-    metrics: Optional[dict[str, Any]]
+    metrics: Optional[List[dict[str, Any]]]
     message: Optional[str]
     executed_at: datetime
     duration: Optional[int]

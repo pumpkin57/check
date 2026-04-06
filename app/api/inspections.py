@@ -3,7 +3,9 @@ from sqlalchemy.orm import Session
 from typing import List
 from app.database import get_db
 from app.models.inspection import InspectionTask, InspectionResult
+from app.models.resource import Resource
 from app.schemas.inspection import InspectionTaskCreate, InspectionTaskResponse, InspectionResultResponse
+from app.core.inspector import get_inspector
 
 router = APIRouter()
 
@@ -69,21 +71,52 @@ def list_results(
 
 @router.post("/execute/{task_id}")
 def execute_inspection(task_id: int, db: Session = Depends(get_db)):
-    """手动执行巡检（简化版，后续实现完整引擎）"""
+    """手动执行巡检"""
     task = db.query(InspectionTask).filter(InspectionTask.id == task_id).first()
     if not task:
         raise HTTPException(status_code=404, detail="任务不存在")
 
-    # 创建模拟结果
-    result = InspectionResult(
+    # 获取资源
+    resource = db.query(Resource).filter(Resource.id == task.resource_id).first()
+    if not resource:
+        raise HTTPException(status_code=404, detail="资源不存在")
+
+    # 使用巡检引擎执行
+    inspector = get_inspector()
+    result = inspector.inspect_resource(resource)
+
+    # 计算整体状态
+    status = result.status.value if hasattr(result.status, 'value') else result.status
+
+    # 转换指标为字典
+    metrics_data = [
+        {
+            "name": m.name,
+            "value": m.value,
+            "unit": m.unit,
+            "status": m.status.value if hasattr(m.status, 'value') else m.status,
+            "threshold": m.threshold,
+            "message": m.message
+        }
+        for m in result.metrics
+    ]
+
+    # 保存结果
+    db_result = InspectionResult(
         task_id=task_id,
         resource_id=task.resource_id,
-        status="normal",
-        metrics={"test": 100},
-        message="巡检完成",
-        duration=1500
+        status=status,
+        metrics=metrics_data,
+        message=result.message,
+        duration=result.duration
     )
-    db.add(result)
+    db.add(db_result)
     db.commit()
+    db.refresh(db_result)
 
-    return {"message": "巡检已执行", "result_id": result.id}
+    return {
+        "message": "巡检已执行",
+        "result_id": db_result.id,
+        "status": status,
+        "metrics_count": len(result.metrics)
+    }
