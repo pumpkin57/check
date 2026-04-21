@@ -5,6 +5,13 @@ from app.schemas.inspection import (
     InspectionTaskResponse,
     InspectionResultResponse
 )
+from app.schemas.report import (
+    ReportGenerateRequest,
+    ReportResponse,
+    ReportSummary,
+    ReportContent,
+    ResourceDetail
+)
 
 __all__ = [
     "SystemCreate",
@@ -15,5 +22,10 @@ __all__ = [
     "ResourceResponse",
     "InspectionTaskCreate",
     "InspectionTaskResponse",
-    "InspectionResultResponse"
+    "InspectionResultResponse",
+    "ReportGenerateRequest",
+    "ReportResponse",
+    "ReportSummary",
+    "ReportContent",
+    "ResourceDetail",
 ]

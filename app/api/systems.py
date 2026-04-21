@@ -1,6 +1,6 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
-from typing import List
+from typing import List, Optional
 from app.database import get_db
 from app.models.system import System, Environment
 from app.schemas.system import (
@@ -81,7 +81,29 @@ def create_environment(environment: EnvironmentCreate, db: Session = Depends(get
 
 
 @router.get("/environments/", response_model=List[EnvironmentResponse])
-def list_environments(db: Session = Depends(get_db)):
-    """列出所有环境"""
-    environments = db.query(Environment).all()
-    return environments
+def list_environments(
+    system_id: Optional[int] = Query(None, description="按系统ID筛选"),
+    db: Session = Depends(get_db)
+):
+    """列出环境，支持按系统筛选"""
+    query = db.query(Environment)
+
+    if system_id:
+        query = query.filter(Environment.system_id == system_id)
+
+    environments = query.all()
+    # 关联系统名称
+    result = []
+    for env in environments:
+        env_dict = {
+            "id": env.id,
+            "name": env.name,
+            "description": env.description,
+            "system_id": env.system_id,
+            "system_name": env.system.name if env.system else None,
+            "enabled": env.enabled,
+            "created_at": env.created_at,
+            "updated_at": env.updated_at
+        }
+        result.append(env_dict)
+    return result

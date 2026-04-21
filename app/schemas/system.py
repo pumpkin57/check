@@ -16,6 +16,7 @@ class EnvironmentCreate(EnvironmentBase):
 class EnvironmentResponse(EnvironmentBase):
     id: int
     system_id: Optional[int]
+    system_name: Optional[str] = None
     enabled: bool
     created_at: datetime
     updated_at: Optional[datetime]

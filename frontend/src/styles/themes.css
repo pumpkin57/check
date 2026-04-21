@@ -1,0 +1,176 @@
+/* 主题变量系统 - 支持浅色和深色主题 */
+
+/* 浅色主题变量 */
+:root {
+  /* 主色调 - 紫色系 */
+  --color-primary: #6C5CE7;
+  --color-primary-hover: #5a4bd1;
+  --color-primary-end: #7f72ed;
+  --color-primary-gradient: linear-gradient(135deg, #6C5CE7 0%, #7f72ed 100%);
+  --color-primary-light: #f0eeff;
+  --color-primary-lighter: #f8f7ff;
+  --color-primary-bg: #f0eeff;
+
+  /* 主区域背景 */
+  --bg-main: #f5f6fa;
+  --bg-card: #ffffff;
+  --bg-table-header: #fafbff;
+  --bg-row-hover: #f8f7ff;
+
+  /* 基础颜色 */
+  --color-bg-primary: #f5f7fa;
+  --color-bg-secondary: #ffffff;
+  --color-bg-card: #ffffff;
+  --color-bg-header: #f5f7fa;
+  --color-bg-hover: #f8f7ff;
+
+  /* 文字颜色 */
+  --text-primary: #2d3436;
+  --text-secondary: #636e72;
+  --text-placeholder: #b2bec3;
+  --color-text-primary: #1D2129;
+  --color-text-secondary: #4E5969;
+  --color-text-muted: #86909C;
+  --color-text-placeholder: #c0c4cc;
+
+  /* 边框颜色 */
+  --border-color: #edf0f7;
+  --color-border: #E5E6EB;
+  --color-border-light: #F0F2F5;
+  --color-border-hover: rgba(108, 92, 231, 0.3);
+
+  /* 状态颜色 - 语义化设计 */
+  --color-success: #00b894;
+  --color-success-bg: #e6f8f4;
+  --color-warning: #f39c12;
+  --color-warning-bg: #fef8ec;
+  --color-danger: #e17055;
+  --color-danger-bg: #fdf0ec;
+  --color-info: #909399;
+  --color-info-bg: rgba(144, 147, 153, 0.1);
+
+  /* 侧边栏颜色 - 深色设计 */
+  --color-sidebar-bg: #16213e;
+  --color-sidebar-text: rgba(255, 255, 255, 0.65);
+  --color-sidebar-text-active: #ffffff;
+  --color-sidebar-item-hover: rgba(255, 255, 255, 0.08);
+  --color-sidebar-item-active: linear-gradient(135deg, #6C5CE7 0%, #7f72ed 100%);
+  --shadow-sidebar-active: 0 4px 12px rgba(108, 92, 231, 0.4);
+
+  /* 阴影系统 */
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 2px 12px rgba(108, 92, 231, 0.08);
+  --shadow-lg: 0 4px 16px rgba(108, 92, 231, 0.12);
+  --shadow-card: 0 2px 12px rgba(108, 92, 231, 0.08);
+  --shadow-card-hover: 0 6px 24px rgba(108, 92, 231, 0.14);
+  --shadow-hover: 0 4px 16px rgba(108, 92, 231, 0.12);
+
+  /* 过渡效果 */
+  --transition-base: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* 表格样式变量 */
+  --table-header-padding: 12px 16px;
+  --table-cell-padding: 14px 16px;
+  --table-row-hover: #f8f7ff;
+
+  /* 输入框焦点 */
+  --input-focus-shadow: 0 0 0 3px rgba(108, 92, 231, 0.15);
+
+  /* 圆角系统 */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-pill: 999px;
+
+  /* 间距 */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+}
+
+/* 深色主题变量 */
+.dark {
+  /* 主色 - 深色主题使用更亮的紫色 */
+  --color-primary: #9d8df7;
+  --color-primary-hover: #8a7de8;
+  --color-primary-end: #a99cf0;
+  --color-primary-gradient: linear-gradient(135deg, #9d8df7 0%, #a99cf0 100%);
+  --color-primary-light: rgba(157, 141, 247, 0.15);
+  --color-primary-lighter: rgba(157, 141, 247, 0.08);
+  --color-primary-bg: rgba(157, 141, 247, 0.15);
+
+  /* 主区域背景 */
+  --bg-main: #0d1117;
+  --bg-card: #1c2128;
+  --bg-table-header: #252d38;
+  --bg-row-hover: rgba(157, 141, 247, 0.08);
+
+  /* 基础颜色 */
+  --color-bg-primary: #0d1117;
+  --color-bg-secondary: #161b22;
+  --color-bg-card: #1c2128;
+  --color-bg-header: #252d38;
+  --color-bg-hover: rgba(157, 141, 247, 0.08);
+
+  /* 文字颜色 - 提高对比度 */
+  --text-primary: #f0f6fc;
+  --text-secondary: #a5b4c8;
+  --text-placeholder: #7d8590;
+  --color-text-primary: #f0f6fc;
+  --color-text-secondary: #a5b4c8;
+  --color-text-muted: #7d8590;
+  --color-text-placeholder: #484f58;
+
+  /* 边框颜色 */
+  --border-color: #30363d;
+  --color-border: #30363d;
+  --color-border-light: #21262d;
+  --color-border-hover: rgba(157, 141, 247, 0.4);
+
+  /* 状态颜色 - 提高对比度 */
+  --color-success: #4ade80;
+  --color-success-bg: rgba(74, 222, 128, 0.15);
+  --color-warning: #fbbf24;
+  --color-warning-bg: rgba(251, 191, 36, 0.15);
+  --color-danger: #f87171;
+  --color-danger-bg: rgba(248, 113, 113, 0.15);
+  --color-info: #9ca3af;
+  --color-info-bg: rgba(156, 163, 175, 0.1);
+
+  /* 侧边栏颜色 - 深色主题保持深色 */
+  --color-sidebar-bg: #0d1117;
+  --color-sidebar-text: rgba(240, 246, 252, 0.7);
+  --color-sidebar-text-active: #f0f6fc;
+  --color-sidebar-item-hover: rgba(157, 141, 247, 0.1);
+  --color-sidebar-item-active: linear-gradient(135deg, #9d8df7 0%, #a99cf0 100%);
+  --shadow-sidebar-active: 0 4px 12px rgba(157, 141, 247, 0.3);
+
+  /* 阴影 - 深色主题使用更柔和的阴影 */
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 2px 12px rgba(157, 141, 247, 0.1);
+  --shadow-lg: 0 4px 16px rgba(157, 141, 247, 0.15);
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.3);
+  --shadow-hover: 0 4px 16px rgba(157, 141, 247, 0.15);
+
+  /* 表格样式变量 */
+  --table-header-padding: 12px 16px;
+  --table-cell-padding: 14px 16px;
+  --table-row-hover: rgba(157, 141, 247, 0.08);
+
+  /* 输入框焦点 */
+  --input-focus-shadow: 0 0 0 3px rgba(157, 141, 247, 0.2);
+}
+
+/* Element Plus 暗黑模式覆盖 */
+.dark {
+  /* 覆盖 Element Plus 的暗黑模式样式以匹配我们的设计 */
+  --el-bg-color: var(--color-bg-secondary);
+  --el-bg-color-page: var(--color-bg-primary);
+  --el-text-color-primary: var(--color-text-primary);
+  --el-text-color-regular: var(--color-text-secondary);
+  --el-text-color-secondary: var(--color-text-muted);
+  --el-border-color: var(--color-border);
+  --el-color-primary: var(--color-primary);
+}

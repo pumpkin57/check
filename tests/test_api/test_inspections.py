@@ -168,3 +168,164 @@ def test_execute_inspection_resource_not_found():
     response = client.post(f"/api/inspections/execute/{task_id}")
     assert response.status_code == 404
     assert response.json()["detail"] == "资源不存在"
+
+
+def test_patch_task_partial_update():
+    """测试部分更新任务"""
+    # 创建任务
+    task_response = client.post(
+        "/api/inspections/tasks/",
+        json={
+            "name": "测试任务",
+            "resource_id": 1,
+            "inspection_type": "host",
+            "schedule": "0 2 * * *",
+            "enabled": True
+        }
+    )
+    task_id = task_response.json()["id"]
+
+    # 部分更新：禁用任务
+    response = client.patch(
+        f"/api/inspections/tasks/{task_id}",
+        json={"enabled": False}
+    )
+    assert response.status_code == 200
+    assert response.json()["enabled"] is False
+
+    # 部分更新：修改调度
+    response = client.patch(
+        f"/api/inspections/tasks/{task_id}",
+        json={"schedule": "0 3 * * *"}
+    )
+    assert response.status_code == 200
+    assert response.json()["schedule"] == "0 3 * * *"
+
+
+def test_put_task_full_update():
+    """测试完整更新任务"""
+    # 创建任务
+    task_response = client.post(
+        "/api/inspections/tasks/",
+        json={
+            "name": "原始任务",
+            "resource_id": 1,
+            "inspection_type": "host",
+            "schedule": "0 2 * * *",
+            "enabled": True
+        }
+    )
+    task_id = task_response.json()["id"]
+
+    # 完整更新
+    response = client.put(
+        f"/api/inspections/tasks/{task_id}",
+        json={
+            "name": "更新后的任务",
+            "resource_id": 1,
+            "inspection_type": "mysql",
+            "schedule": "0 4 * * *",
+            "enabled": False
+        }
+    )
+    assert response.status_code == 200
+    data = response.json()
+    assert data["name"] == "更新后的任务"
+    assert data["inspection_type"] == "mysql"
+    assert data["schedule"] == "0 4 * * *"
+    assert data["enabled"] is False
+
+
+def test_create_task_with_scheduler():
+    """测试创建任务时集成调度器"""
+    with patch('app.api.inspections.get_scheduler') as mock_get_scheduler:
+        mock_scheduler = Mock()
+        mock_get_scheduler.return_value = mock_scheduler
+
+        # 创建启用且有调度的任务
+        response = client.post(
+            "/api/inspections/tasks/",
+            json={
+                "name": "调度任务",
+                "resource_id": 1,
+                "inspection_type": "host",
+                "schedule": "0 2 * * *",
+                "enabled": True
+            }
+        )
+        assert response.status_code == 200
+        # 验证调度器被调用
+        mock_scheduler.add_job.assert_called_once()
+
+        # 重置 mock
+        mock_scheduler.reset_mock()
+
+        # 创建禁用的任务，不应添加到调度器
+        response = client.post(
+            "/api/inspections/tasks/",
+            json={
+                "name": "禁用任务",
+                "resource_id": 1,
+                "inspection_type": "host",
+                "schedule": "0 2 * * *",
+                "enabled": False
+            }
+        )
+        assert response.status_code == 200
+        mock_scheduler.add_job.assert_not_called()
+
+
+def test_delete_task_removes_from_scheduler():
+    """测试删除任务时从调度器移除"""
+    with patch('app.api.inspections.get_scheduler') as mock_get_scheduler:
+        mock_scheduler = Mock()
+        mock_get_scheduler.return_value = mock_scheduler
+
+        # 创建任务
+        task_response = client.post(
+            "/api/inspections/tasks/",
+            json={
+                "name": "待删除任务",
+                "resource_id": 1,
+                "inspection_type": "host",
+                "schedule": "0 2 * * *"
+            }
+        )
+        task_id = task_response.json()["id"]
+
+        # 删除任务
+        response = client.delete(f"/api/inspections/tasks/{task_id}")
+        assert response.status_code == 200
+        # 验证调度器移除任务被调用
+        mock_scheduler.remove_job.assert_called_once_with(f"inspection_task_{task_id}")
+
+
+def test_patch_task_reschedule():
+    """测试部分更新时重新调度"""
+    with patch('app.api.inspections.get_scheduler') as mock_get_scheduler:
+        mock_scheduler = Mock()
+        mock_get_scheduler.return_value = mock_scheduler
+
+        # 创建任务
+        task_response = client.post(
+            "/api/inspections/tasks/",
+            json={
+                "name": "测试任务",
+                "resource_id": 1,
+                "inspection_type": "host",
+                "schedule": "0 2 * * *",
+                "enabled": True
+            }
+        )
+        task_id = task_response.json()["id"]
+
+        # 重置 mock
+        mock_scheduler.reset_mock()
+
+        # 更新 enabled 字段，应触发重新调度
+        response = client.patch(
+            f"/api/inspections/tasks/{task_id}",
+            json={"enabled": False}
+        )
+        assert response.status_code == 200
+        mock_scheduler.update_job.assert_called_once()
